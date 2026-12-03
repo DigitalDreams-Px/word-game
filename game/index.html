@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tail End — a last-letter word chain</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <span class="logo">TAIL <em>END</em></span>
+      <span class="tagline">a last-letter word chain</span>
+    </div>
+    <div class="hud">
+      <span><span class="label">TIME</span> <span id="timer">1:30</span></span>
+      <span><span class="label">SCORE</span> <span id="score">0</span></span>
+      <span id="combo">COMBO ×1</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title: the rules, the controls and the twist, all on screen. -->
+    <section id="screen-title">
+      <h1>TAIL <em>END</em></h1>
+      <p class="subtitle">Every word you play must start with the tail of the last one.</p>
+      <div class="rules panel">
+        <h2>How to play</h2>
+        <ul>
+          <li>The game deals a word, e.g. <code>APPLE</code>. Your word must start with its <span class="key">tail letter</span> — <code>E</code> — so <code>EAGLE</code> works, <code>TIGER</code> does not.</li>
+          <li>Every word you play becomes the new tail. Keep the chain going for <span class="key">90 seconds</span>.</li>
+          <li><span class="key">The twist:</span> words holding <span class="key">J, Q, X or Z</span> are POWER words — triple points and +5 seconds. And each round has a <span class="key">bonus letter</span>: any word holding it scores double.</li>
+          <li>Longer words score more, and 3 good words in a row raise your combo to ×2, then ×3.</li>
+          <li>A wrong word costs 3 seconds and breaks your combo. Stuck? <span class="key">Hint (Tab)</span> fills in a word for 5 seconds.</li>
+        </ul>
+      </div>
+      <button id="start-button" class="primary" type="button">Start — Space</button>
+      <p id="best-title"></p>
+    </section>
+
+    <!-- Play: the word, the letter you need, the chain, the feedback. -->
+    <section id="screen-play" hidden>
+      <div id="play-panel">
+        <div class="word-row">
+          <div class="current-box panel">
+            <div class="label">THE WORD IS — ITS TAIL LETTER IS <span id="tail-letter">E</span></div>
+            <div id="current-word">APPLE</div>
+          </div>
+          <div class="needed-box panel">
+            <div class="label">YOUR WORD MUST START WITH</div>
+            <div id="needed-letter">E</div>
+          </div>
+        </div>
+        <div class="bonus-strip panel">
+          <span>Bonus letter this round: <span id="bonus-letter">R</span> — any word holding it scores double.</span>
+          <span>Power letters J · Q · X · Z — triple points, +5s.</span>
+        </div>
+        <div class="input-row">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+                 spellcheck="false" maxlength="9" placeholder="TYPE YOUR WORD, THEN ENTER"
+                 aria-label="Your word">
+          <button id="hint-button" class="big" type="button">Hint (Tab) −5s</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div class="chain-box panel">
+          <div class="label">YOUR CHAIN · <span id="chain-count">0 words linked</span></div>
+          <div id="chain"></div>
+        </div>
+        <div class="controls">
+          <button id="pause-button" type="button">Pause (Esc)</button>
+          <button id="new-button" type="button">New game</button>
+          <span class="spacer"></span>
+          <button id="sound-button" type="button">Sound: on</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results: the score, the stats, the whole chain. -->
+    <section id="screen-over" hidden>
+      <h1>Time!</h1>
+      <div id="final-score">0</div>
+      <div class="final-label">POINTS</div>
+      <div class="stats">
+        <div class="stat panel"><div class="num" id="final-words">0</div><div class="label">WORDS LINKED</div></div>
+        <div class="stat panel"><div class="num" id="final-best">—</div><div class="label">BEST WORD</div></div>
+      </div>
+      <div class="final-chain-box panel">
+        <div class="label">YOUR CHAIN</div>
+        <div id="final-chain"></div>
+      </div>
+      <button id="again-button" class="primary" type="button">Play again — Space</button>
+      <p id="best-over"></p>
+    </section>
+  </main>
+
+  <footer>Type a word and press Enter · Tab hint · Esc pause · a word game that runs entirely offline</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
